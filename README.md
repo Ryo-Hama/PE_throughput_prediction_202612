@@ -70,3 +70,22 @@ python certify.py
 ~~~
 
 The checks correspond to U120 at 1%, U120 at 0%, and U70 at 1%, respectively. Use test/report.csv for the printed enclosures from the second implementation.
+
+## Revision 13 — run these final steps after the preceding workflow
+
+Run at the repository root in a clean copy. The updated figure commands must come last because earlier plotting scripts also write Figures 1 and 4.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1
+g++ -std=c++17 -O3 -frounding-math -ffp-contract=off test/down.cpp -o down
+python enclose.py
+python robust.py
+python stress.py
+python panels.py
+~~~
+
+- enclose.py writes table3_bounds.csv (both bounds on the two-point quantity, not on the optimal risk), table5_bounds.csv (fixed rule), and box_bounds.csv (specific perturbation witnesses). Fraction columns are probabilities. Display columns are percentages.
+- robust.py uses two CPU workers. It checks the whole rate box for a frozen forecast by splitting the scale interval at 20 m. In robust.csv, side -5 denotes [19,20] and +5 denotes [20,21]. A passing size is sufficient, not necessarily minimal. Use verified_k and the larger of the two upper bounds for each row. The integer comparisons and interval checks, not rounded CSV values, determine the result.
+- stress.py writes corners.csv (256 rate perturbation vertices then baseline), normal.csv (two normal approximations on a spatial grid) and dcf.csv (conditional saturated contention model, seed 131223). These are sensitivity experiments, not device measurements.
+- panels.py writes the final Figures 1 and 4 and diff_ci.csv. The latter uses two 99.5% marginal intervals per point to get at least 99% coverage for each difference separately. It reads finite.csv and thin.json.
+- The simulation in count.py uses 10,001 points for the populations reported here. For a consistency argument this mesh must shrink as population grows.
