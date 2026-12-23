@@ -52,3 +52,21 @@ for step in wide refine rest split plus last residual sharp finalsplit verify au
 ~~~
 
 The first nine steps generate caches and may need several GB. With caches present verify and audit together took about 5 s. The repository omits regenerable caches. No formal proof assistant is used.
+
+## Three additional fixed-point runs for Table 1
+
+The previous/ directory contains the separate small-width programs. From the repository root:
+
+~~~sh
+set -e
+cd previous
+g++ -O3 -std=c++17 eight.cpp -o eight
+python joint.py
+cd experiments
+g++ -O3 -std=c++17 eight.cpp -o eight
+g++ -O3 -std=c++17 lower.cpp -o lower
+python partial.py
+python certify.py
+~~~
+
+The checks correspond to U120 at 1%, U120 at 0%, and U70 at 1%, respectively. Use test/report.csv for the printed enclosures from the second implementation.
