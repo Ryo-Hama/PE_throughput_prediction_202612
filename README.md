@@ -1,6 +1,6 @@
 # Throughput prediction in multi-rate WLANs
 
-Research code and numerical data for *Reliability Limits of Throughput Prediction in Multi-Rate WLANs under Spatial Uncertainty: When Do More Stations Help?* by Ryo Hamamoto. This study was conducted independently. WS Solutions Inc. is listed for identification only.
+Research code and numerical data for *Reliability Limits of Throughput Prediction in Multi-Rate WLANs With and Without Connection Counts* by Ryo Hamamoto. This study was conducted independently. WS Solutions Inc. is listed for identification only.
 
 ## Reproduce the figures and local checks
 
@@ -33,3 +33,22 @@ python judge.py
 ```
 
 The repository contains model calculations, not individual station measurements. The numerical bounds depend on the arithmetic assumptions in the paper. ChatGPT assisted with implementation and numerical analysis.
+
+## Revision 12: additional checks
+
+Use a clean copy. All widths are relative half-widths. Benchmarks here used Linux x86-64, Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8, mpmath 1.3.0 and GCC 14.2.0. Timings are approximate wall times for selected steps, not hardware-independent requirements.
+
+- Run OPENBLAS_NUM_THREADS=1 python fig_inputs.py to rebuild thin.json and bias_curve.csv (about 4 s). Then run extension.py. Figure 1 uses midpoints of numerical bounds, not certified decisions.
+- Run OPENBLAS_NUM_THREADS=1 python count.py for Table 5 and all 48 paired cases in count.csv (about 10 s). No association cap. The comparator is the limiting relative-bias optimum, not the nominal Table 1 forecast. The paired standard error is in percentage points and the individual intervals are exact binomial 95% intervals. Zero observed events do not imply zero probability.
+- With existing records, test/judge.py takes about 1 s from test/. Building records is separate and may take many minutes. Table 4 takes about 4 s after compilation. Random outputs may vary across library versions.
+- The additional wide/ implementation uses fixed-point grid propagation and shares grids and interval arithmetic with the other calculation. Its summary.csv covers the wider cases. The complete reported Table 1 uses test/report.csv, not summary.csv. Equality applies to classifications, not bound endpoints. From wide/ in a fresh copy:
+
+~~~sh
+set -e
+export OPENBLAS_NUM_THREADS=1
+mkdir -p cache
+for name in bands weights fast; do g++ -O3 -std=c++17 "$name.cpp" -o "$name"; done
+for step in wide refine rest split plus last residual sharp finalsplit verify audit margins cap limits check6; do python "$step.py"; done
+~~~
+
+The first nine steps generate caches and may need several GB. With caches present verify and audit together took about 5 s. The repository omits regenerable caches. No formal proof assistant is used.
