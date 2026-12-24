@@ -32,3 +32,18 @@ Paths outside v31 containing earlier experiments are retained for provenance. [E
 ## Research workflow
 
 ChatGPT assisted with research methods, implementation, numerical analysis, drafting, English editing and review. Claude and Gemini assisted with review and revision. No AI service is required to run these programs. Independent implementations check arithmetic and algorithms. They share the model and specified inputs and are not independent authorship or formal proof checking.
+
+## Licensing and citation
+
+The following terms apply by content across v31 and earlier revisions.
+
+| Material | License |
+|---|---|
+| Program source, build scripts, simulation and verification code | [MIT](LICENSE) |
+| Numerical inputs and outputs, saved rules, certificates, figures and Excel workbooks | [CC BY 4.0](LICENSE-DATA.md) |
+| Documentation, including READMEs and reproduction instructions | [CC BY 4.0](LICENSE-DATA.md) |
+
+Third-party materials retain their own terms. The two licenses cover separate materials.
+
+Please cite the version you used via [CITATION.cff](CITATION.cff).
+For data and documentation, see the [attribution example](LICENSE-DATA.md).
