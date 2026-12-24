@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the version of the software and data used in your work."
+type: software
+title: "Reliability Limits of Distribution-Based Throughput Prediction in Multi-Rate WLANs under Limited Station Information — Reproduction Code and Data"
+authors:
+  - family-names: Hamamoto
+    given-names: Ryo
+version: "31.0.0"
+repository-code: "https://github.com/Ryo-Hama/PE_throughput_prediction_202612"
+abstract: "Numerical experiments, fixed prediction rules, integer certificates, and independent verification programs for reporting requirements in multi-rate WLANs. The v31 directory is the reference implementation for manuscript revision 31."
+keywords:
+  - WLAN
+  - throughput prediction
+  - minimax risk
+  - computer-assisted proof
